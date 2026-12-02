@@ -846,8 +846,8 @@
         <span class="zh">台美股漲跌波段天數與累積漲跌幅試算分析工具</span>
         <span class="en">Taiwan & US Stock Duration & Percentage Analyzer</span>
         <span class="brand-subtitle">
-          <span class="zh">支援台股五大權值與大盤 · 美股四大指數 (標普500/費半/那指/道瓊) 與 ETF · 總經 CPI/PMI 雙分頁分析</span>
-          <span class="en">TW Big 5 & TAIEX · US Indices (S&P 500/SOX/Nasdaq/Dow) & ETFs · Macro CPI & PMI Dual-Tab Suite</span>
+          <span class="zh">支援台股五大權值與大盤 · 美股四大指數 (標普500/費半/那指/道瓊) 與 ETF · 總經 CPI/PMI/就業雙分頁分析</span>
+          <span class="en">TW Big 5 & TAIEX · US Indices (S&P 500/SOX/Nasdaq/Dow) & ETFs · Macro CPI, PMI & Jobs Dual-Tab Suite</span>
         </span>
       </div>
     </div>
@@ -887,8 +887,8 @@
       </button>
       <button id="tabBtnMacro" class="page-tab-btn" data-tab="macro">
         <span>🌐</span>
-        <span class="zh">總經景氣指標：CPI 與 PMI 專頁 (Macro CPI & PMI)</span>
-        <span class="en">Macroeconomic CPI & PMI Index Page</span>
+        <span class="zh">總經景氣指標：CPI、PMI 與就業專頁 (Macro CPI / PMI / Jobs)</span>
+        <span class="en">Macroeconomic CPI, PMI & Jobs Page</span>
         <span class="tab-pill" style="background: var(--accent-purple);">
           <span class="zh">總經專頁</span>
           <span class="en">Macro Tab</span>
@@ -1214,23 +1214,23 @@
           <div>
             <div class="card-title" style="display:flex; align-items:center; flex-wrap:wrap; gap:0.6rem;">
               <span>🌐</span>
-              <span class="zh">美台總經景氣指標設定：CPI 通膨年增率與 PMI 採購經理人指數</span>
-              <span class="en">US & Taiwan Macroeconomic Indicators: CPI Inflation & PMI Index Configuration</span>
+              <span class="zh">美台總經景氣指標設定：CPI 通膨、PMI 景氣與美國就業指標</span>
+              <span class="en">US & Taiwan Macro Indicators: CPI Inflation, PMI & US Employment</span>
               <span style="font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px; background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); font-weight: 600;">
-                <span class="zh">月度追蹤 · 央行 2.0% 目標線 & PMI 50 榮枯線</span>
-                <span class="en">Monthly Series · 2.0% Target & 50.0 PMI Threshold</span>
+                <span class="zh">月度追蹤 · CPI 2.0% / PMI 50 / 失業率 4.0% / 非農 +150K</span>
+                <span class="en">Monthly · CPI 2.0% / PMI 50 / Unemp 4.0% / NFP +150K</span>
               </span>
             </div>
             <div class="card-subtitle">
-              <span class="zh">追蹤美國與台灣消費者物價指數 (CPI / Core CPI) 及製造業/服務業採購經理人指數 (ISM PMI / 台灣 PMI) 之波段趨勢與景氣四象限</span>
-              <span class="en">Track US & Taiwan CPI / Core CPI YoY% and Manufacturing / Services PMI expansion streaks & macro economic regimes</span>
+              <span class="zh">追蹤美國與台灣 CPI 通膨、製造業/服務業 PMI，以及美國失業率與非農就業新增人數 (NFP) 之波段趨勢與景氣四象限</span>
+              <span class="en">Track US & Taiwan CPI YoY%, Manufacturing/Services PMI, US Unemployment Rate & Nonfarm Payrolls (NFP) trends</span>
             </div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
             <button id="btnMacroAll" class="btn-action">
               <span>🌍</span>
-              <span class="zh">全部總經指標 (6項)</span>
-              <span class="en">All Indicators (6)</span>
+              <span class="zh">全部總經指標 (8項)</span>
+              <span class="en">All Indicators (8)</span>
             </button>
             <button id="btnMacroCPIOnly" class="btn-action">
               <span>🔥</span>
@@ -1241,6 +1241,11 @@
               <span>🏭</span>
               <span class="zh">僅看 PMI 景氣</span>
               <span class="en">PMI Index Only</span>
+            </button>
+            <button id="btnMacroJobsOnly" class="btn-action">
+              <span>👔</span>
+              <span class="zh">僅看美國就業</span>
+              <span class="en">US Jobs Only</span>
             </button>
           </div>
         </div>
@@ -1295,6 +1300,11 @@
                 <span class="zh"><strong style="color:var(--tw-up);">站上 50.0 以上，在 51~58 區間愈高愈好！</strong>（&gt;50 代表訂單擴張、拉貨強勁利好台美股；&lt;50 代表景氣收縮，但 43~46 谷底回升為長線買點）。</span>
                 <span class="en"><strong style="color:var(--tw-up);">Above 50.0 (especially 51–58) higher is better!</strong> (&gt;50 signals order expansion &amp; earnings growth; &lt;50 is contraction).</span>
               </div>
+              <div>
+                👔 <strong><span class="zh">美國失業率 (4.0% 基準) &amp; 非農就業 NFP (+150K)：</span><span class="en">US Unemployment (4.0%) &amp; NFP (+150K): </span></strong>
+                <span class="zh"><strong style="color:#06b6d4;">失業率維持 3.5%~4.2%（低檔平穩）且非農月增 +100K~+200K 最理想</strong>（失業率突破 4.5% 或非農轉負 &lt;0K 為衰退警訊；非農過熱 &gt;250K 則壓抑降息預期）。</span>
+                <span class="en"><strong style="color:#06b6d4;">Unemployment at 3.5%–4.2% &amp; NFP at +100K–+200K is ideal</strong> (&gt;4.5% unemp or &lt;0K NFP signals slowdown; &gt;250K NFP may delay rate cuts).</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1312,13 +1322,13 @@
                 1️⃣ <strong>為什麼不是每天跳動？</strong><br>
                 台美股價（分頁 1）為「每個交易日收盤變動」；而 <strong>CPI 與 PMI 屬於「月度總經指標」（每月僅由政府與機構公佈 1 次）</strong>，在下次公佈日前數值保持固定。<br>
                 2️⃣ <strong>自動同步機制 (`update_prices.py` + GitHub Actions)：</strong><br>
-                本專案之 <code>update_prices.py</code> 已內建串接 <strong>美國勞工統計局 (BLS) 官方免金鑰 API (<code>CUUR0000SA0</code> / <code>CUUR0000SA0L1E</code>)</strong>，排程執行時會自動抓取最新指數換算 YoY 年增率並寫入 <code>latest_market_data.json</code> 的 <code>__MACRO_DATA__</code> 區塊，網頁開啟時自動同源載入。
+                本專案之 <code>update_prices.py</code> 已內建串接 <strong>美國勞工統計局 (BLS) 官方免金鑰 API（CPI: <code>CUUR0000SA0</code> / <code>CUUR0000SA0L1E</code>；失業率: <code>LNS14000000</code>；非農就業: <code>CES0000000001</code>）</strong>，排程執行時會自動抓取最新數值寫入 <code>latest_market_data.json</code> 的 <code>__MACRO_DATA__</code> 區塊，網頁開啟時自動同源載入。
               </span>
               <span class="en">
                 1️⃣ <strong>Why doesn't it change daily?</strong><br>
-                Unlike daily stock prices (Tab 1), <strong>CPI and PMI are monthly macroeconomic releases (published once a month)</strong>.<br>
+                Unlike daily stock prices (Tab 1), <strong>CPI, PMI and Employment data are monthly macroeconomic releases (published once a month)</strong>.<br>
                 2️⃣ <strong>Automated Sync (<code>update_prices.py</code> + GitHub Actions):</strong><br>
-                <code>update_prices.py</code> queries the official <strong>U.S. Bureau of Labor Statistics (BLS) Public API (<code>CUUR0000SA0</code> / <code>CUUR0000SA0L1E</code>)</strong> to compute YoY% inflation and syncs <code>__MACRO_DATA__</code> in <code>latest_market_data.json</code> automatically.
+                <code>update_prices.py</code> queries the official <strong>U.S. Bureau of Labor Statistics (BLS) Public API (CPI: <code>CUUR0000SA0</code> / <code>CUUR0000SA0L1E</code>; Unemployment: <code>LNS14000000</code>; Nonfarm Payrolls: <code>CES0000000001</code>)</strong> and syncs <code>__MACRO_DATA__</code> in <code>latest_market_data.json</code> automatically.
               </span>
             </div>
             <div style="background: var(--bg-secondary); padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-color);">
@@ -1342,6 +1352,10 @@
                 <li>
                   <span class="zh"><strong>美國 CPI / 核心 CPI (勞工統計局 BLS)</strong>：每月 <strong>中旬（約 10～15 日）</strong> 20:30/21:30 公佈上月數據</span>
                   <span class="en"><strong>US CPI / Core CPI (BLS)</strong>: 10th–15th of each month (Auto-synced via BLS API)</span>
+                </li>
+                <li>
+                  <span class="zh"><strong>美國失業率 &amp; 非農就業 NFP (勞工統計局 BLS)</strong>：每月 <strong>第 1 個星期五</strong> 20:30/21:30 公佈上月數據（BLS API 自動同步）</span>
+                  <span class="en"><strong>US Unemployment Rate &amp; Nonfarm Payrolls (BLS)</strong>: 1st Friday of each month (Auto-synced via BLS API)</span>
                 </li>
               </ul>
             </div>
@@ -1478,6 +1492,99 @@
         </section>
       </div>
 
+      <!-- Macro Section 4B: US Employment Dual Interactive Charts (Unemployment Rate & Nonfarm Payrolls) -->
+      <div class="macro-dual-charts">
+        <!-- US Unemployment Rate Chart Card -->
+        <section class="card">
+          <div class="card-header" style="margin-bottom: 0.6rem;">
+            <div>
+              <div class="card-title">
+                <span>👔</span>
+                <span class="zh">美國失業率走勢圖 (US Unemployment Rate %)</span>
+                <span class="en">US Unemployment Rate Trend Chart (%)</span>
+              </div>
+              <div class="card-subtitle">
+                <span class="zh">青藍虛線＝4.0% 充分就業基準 · 綠底 (3.5%~4.2%)＝穩健就業區 · BLS 代號 LNS14000000 · 滑鼠移至圖表可檢視各月數值</span>
+                <span class="en">Dashed line = 4.0% benchmark · Green zone (3.5%–4.2%) = Full employment · BLS LNS14000000 · Hover for monthly values</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="unempLegendBar" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem; padding:0.4rem 0.6rem; background:var(--bg-secondary); border-radius:6px; border:1px solid var(--border-color); font-size:0.8rem;">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="chart-container" id="unempCanvasWrapper" style="height: 340px;">
+            <canvas id="unempCanvas"></canvas>
+            <div id="unempTooltip" class="macro-tooltip"></div>
+          </div>
+
+          <div style="margin-top: 0.85rem; padding: 0.8rem 0.95rem; background: var(--bg-secondary); border-left: 4px solid #06b6d4; border-radius: 6px; font-size: 0.81rem; line-height: 1.55;">
+            <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem; font-size: 0.88rem;">
+              <span class="zh">💡 失業率判讀指南：愈高愈好？還是愈低愈好？ ➡️ <span style="color:#06b6d4;">「維持在 3.5% ~ 4.2% 低檔平穩最理想！」</span></span>
+              <span class="en">💡 How to Read Unemployment Rate? ➡️ <span style="color:#06b6d4;">"Low &amp; stable around 3.5%–4.2% is ideal!"</span></span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.28rem; color:var(--text-secondary);">
+              <div>
+                <span class="zh">🟢 <strong>3.5% ~ 4.2%（充分就業舒適區）</strong>：勞動市場強韌、內需消費穩健，且薪資通膨不致失控，有利美股與台股 AI 供應鏈基本面。</span>
+                <span class="en">🟢 <strong>3.5% – 4.2% (Full Employment Comfort Zone)</strong>: Resilient consumer spending without runaway wage inflation—supportive for equities.</span>
+              </div>
+              <div>
+                <span class="zh">🔴 <strong>高於 4.5% 或短期快速跳升（景氣降溫 / 衰退警戒）</strong>：若失業率連續攀升（如 3 個月均線較 12 個月低點高出 ≥ 0.5%，即觸發薩姆規則），代表企業開始裁員，Fed 通常被迫加速降息救市。</span>
+                <span class="en">🔴 <strong>Above 4.5% or Sharp Spike (Slowdown / Recession Alert)</strong>: Rapidly rising joblessness signals corporate layoffs and often forces aggressive Fed rate cuts.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- US Nonfarm Payrolls (NFP) Chart Card -->
+        <section class="card">
+          <div class="card-header" style="margin-bottom: 0.6rem;">
+            <div>
+              <div class="card-title">
+                <span>💼</span>
+                <span class="zh">美國非農就業新增人數 (US Nonfarm Payrolls, MoM K)</span>
+                <span class="en">US Nonfarm Payrolls Monthly Change (Thousands, K)</span>
+              </div>
+              <div class="card-subtitle">
+                <span class="zh">紫色虛線＝+150K 穩健門檻 · 0K 基準線以下＝就業萎縮 · BLS 代號 CES0000000001 · 滑鼠移至圖表可檢視各月數值</span>
+                <span class="en">Dashed line = +150K healthy pace · Below 0K = Job losses · BLS CES0000000001 · Hover for monthly values</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="nfpLegendBar" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem; padding:0.4rem 0.6rem; background:var(--bg-secondary); border-radius:6px; border:1px solid var(--border-color); font-size:0.8rem;">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="chart-container" id="nfpCanvasWrapper" style="height: 340px;">
+            <canvas id="nfpCanvas"></canvas>
+            <div id="nfpTooltip" class="macro-tooltip"></div>
+          </div>
+
+          <div style="margin-top: 0.85rem; padding: 0.8rem 0.95rem; background: var(--bg-secondary); border-left: 4px solid #a855f7; border-radius: 6px; font-size: 0.81rem; line-height: 1.55;">
+            <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem; font-size: 0.88rem;">
+              <span class="zh">💡 非農就業 (NFP) 判讀指南：愈高愈好嗎？ ➡️ <span style="color:#a855f7;">「月增 +100K ~ +200K 溫和成長最完美（金髮女孩經濟）！」</span></span>
+              <span class="en">💡 How to Read Nonfarm Payrolls (NFP)? ➡️ <span style="color:#a855f7;">"+100K to +200K steady growth is the Goldilocks sweet spot!"</span></span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.28rem; color:var(--text-secondary);">
+              <div>
+                <span class="zh">🟢 <strong>+100K ~ +200K（溫和擴張舒適區 · 最利股債）</strong>：就業穩步增加顯示經濟「軟著陸」而非衰退，同時不會逼迫 Fed 升息。</span>
+                <span class="en">🟢 <strong>+100K – +200K (Goldilocks Expansion · Best for Stocks &amp; Bonds)</strong>: Signals soft landing without reigniting wage inflation.</span>
+              </div>
+              <div>
+                <span class="zh">🟡 <strong>高於 +250K（就業過熱）</strong>：短期雖顯示經濟強勁，但市場容易擔憂薪資通膨復燃、降息延後（美債殖利率跳升）。</span>
+                <span class="en">🟡 <strong>Above +250K (Overheating)</strong>: Strong economy, but raises fears of sticky wage inflation and delayed Fed rate cuts.</span>
+              </div>
+              <div>
+                <span class="zh">🔴 <strong>低於 0K（負成長 / 淨裁員警訊）</strong>：代表非農就業人數淨減少，為景氣急凍與經濟衰退的重要領先警訊。</span>
+                <span class="en">🔴 <strong>Below 0K (Net Job Losses / Contraction)</strong>: Signals net layoffs and heightened recession risk.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <!-- Macro Section 5: CPI & PMI Comprehensive Comparison Matrix Table -->
       <section class="card" id="macro-comparison-section">
         <div class="card-header">
@@ -1563,6 +1670,14 @@
                 <th>
                   <span class="zh">🇹🇼 台灣製造業 PMI</span>
                   <span class="en">🇹🇼 TW Mfg PMI</span>
+                </th>
+                <th>
+                  <span class="zh">🇺🇸 美國失業率</span>
+                  <span class="en">🇺🇸 US Unemp %</span>
+                </th>
+                <th>
+                  <span class="zh">🇺🇸 美國非農 (NFP)</span>
+                  <span class="en">🇺🇸 US NFP (K)</span>
                 </th>
                 <th>
                   <span class="zh">當月景氣與通膨短評</span>
@@ -3130,12 +3245,38 @@
         descEn: "Taiwan CIER Manufacturing PMI (Highly correlated with AI & Semi exports)",
         color: "#10b981",
         values: [50.0, 51.4, 50.8, 48.7, 54.0, 53.6, 54.2, 55.1, 55.8, 54.9, 54.3, 55.2, 56.0, 55.7, 56.4, 55.9, 56.8, 56.2, 55.5, 56.9, 57.4, 56.8, 57.2, 57.5]
+      },
+      "US_UNEMP": {
+        code: "US_UNEMP",
+        region: "US",
+        category: "UNEMP",
+        unit: "%",
+        benchmark: 4.0,
+        nameZh: "美國失業率",
+        nameEn: "US Unemployment Rate",
+        descZh: "美國勞工統計局 (BLS LNS14000000) 季調失業率 (4.0% 充分就業基準)",
+        descEn: "US Bureau of Labor Statistics Unemployment Rate (BLS LNS14000000)",
+        color: "#06b6d4",
+        values: [4.1, 4.2, 4.1, 4.0, 4.2, 4.2, 4.2, 4.3, 4.1, 4.3, 4.3, 4.4, 4.1, 4.5, 4.4, 4.3, 4.4, 4.3, 4.3, 4.3, 4.2, 4.1, 4.1, 4.2]
+      },
+      "US_NFP": {
+        code: "US_NFP",
+        region: "US",
+        category: "NFP",
+        unit: "K",
+        benchmark: 150,
+        nameZh: "美國非農就業新增 (NFP)",
+        nameEn: "US Nonfarm Payrolls (MoM)",
+        descZh: "美國勞工統計局 (BLS CES0000000001) 非農就業月增人數 (單位：千人 K)",
+        descEn: "US BLS Total Nonfarm Payrolls Monthly Change (Thousands, K)",
+        color: "#a855f7",
+        values: [33.0, 134.0, 237.0, -48.0, 42.0, 67.0, 108.0, 13.0, -20.0, 64.0, -70.0, 76.0, -140.0, 41.0, -17.0, 160.0, -156.0, 214.0, 148.0, 63.0, 31.0, -10.0, 186.0, 60.0]
       }
     };
 
     const macroState = {
       activeTab: "stocks", // "stocks" or "macro"
-      selectedSeries: ["US_CPI", "US_CORE_CPI", "TW_CPI", "US_ISM_PMI", "US_ISM_NMI", "TW_PMI"],
+      selectedSeries: ["US_CPI", "US_CORE_CPI", "TW_CPI", "US_ISM_PMI", "US_ISM_NMI", "TW_PMI", "US_UNEMP", "US_NFP"],
       horizonMonths: 24
     };
 
@@ -3254,8 +3395,12 @@
         const chip = document.createElement("div");
         chip.className = `chip ${isSelected ? "active" : ""}`;
 
-        const badgeBg = item.category === "CPI" ? "rgba(239, 68, 68, 0.2)" : "rgba(56, 189, 248, 0.2)";
-        const badgeColor = item.category === "CPI" ? "#f87171" : "#38bdf8";
+        const badgeBg = item.category === "CPI"
+          ? "rgba(239, 68, 68, 0.2)"
+          : (item.category === "PMI" ? "rgba(56, 189, 248, 0.2)" : (item.category === "UNEMP" ? "rgba(6, 182, 212, 0.2)" : "rgba(168, 85, 247, 0.2)"));
+        const badgeColor = item.category === "CPI"
+          ? "#f87171"
+          : (item.category === "PMI" ? "#38bdf8" : (item.category === "UNEMP" ? "#22d3ee" : "#c084fc"));
 
         chip.innerHTML = `
           <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${item.color};"></span>
@@ -3400,10 +3545,15 @@
         const st = calculateMacroStats(code);
         if (!st) return;
 
-        const isCPI = st.meta.category === "CPI";
-        const valUnit = isCPI ? "%" : "";
+        const cat = st.meta.category;
+        const isCPI = cat === "CPI";
+        const isUnemp = cat === "UNEMP";
+        const isNFP = cat === "NFP";
+        const valUnit = (isCPI || isUnemp) ? "%" : (isNFP ? "K" : "");
+        const dec = isNFP ? 0 : ((isCPI && st.meta.region === "TW") ? 2 : 1);
         const momSign = st.momDiff > 0 ? "+" : "";
         const periodSign = st.periodDiff > 0 ? "+" : "";
+        const latestPrefix = (isNFP && st.latestVal > 0) ? "+" : "";
 
         let statusBadgeClass = "badge-flat";
         let statusZh = "", statusEn = "";
@@ -3421,6 +3571,34 @@
             statusZh = "高於警戒 (>2.5%)";
             statusEn = "Elevated (>2.5%)";
           }
+        } else if (isUnemp) {
+          if (st.latestVal <= 4.0) {
+            statusBadgeClass = "badge-down";
+            statusZh = "充分就業 (≤4.0%)";
+            statusEn = "Full Emp (≤4.0%)";
+          } else if (st.latestVal <= 4.5) {
+            statusBadgeClass = "badge-flat";
+            statusZh = "溫和趨緩 (4.1~4.5%)";
+            statusEn = "Mild Cooling (4.1-4.5%)";
+          } else {
+            statusBadgeClass = "badge-up";
+            statusZh = "衰退警戒 (>4.5%)";
+            statusEn = "Elevated (>4.5%)";
+          }
+        } else if (isNFP) {
+          if (st.latestVal >= 150) {
+            statusBadgeClass = "badge-up";
+            statusZh = "就業強勁 (≥+150K)";
+            statusEn = "Strong (≥+150K)";
+          } else if (st.latestVal >= 0) {
+            statusBadgeClass = "badge-flat";
+            statusZh = "溫和降溫 (0~+149K)";
+            statusEn = "Cooling (0~+149K)";
+          } else {
+            statusBadgeClass = "badge-down";
+            statusZh = "就業萎縮 (<0K)";
+            statusEn = "Job Loss (<0K)";
+          }
         } else {
           if (st.latestVal >= 50.0) {
             statusBadgeClass = "badge-up";
@@ -3432,6 +3610,15 @@
             statusEn = "Contraction (<50)";
           }
         }
+
+        const aboveLblZh = isCPI ? "高於 2.0% 月數比例" : (isUnemp ? "高於 4.0% 月數比例" : (isNFP ? "強勁期 (≥150K) 月數" : "擴張期 (≥50) 月數比例"));
+        const aboveLblEn = isCPI ? "Months ≥ 2.0% Target" : (isUnemp ? "Months ≥ 4.0% Bench" : (isNFP ? "Strong (≥150K) Months" : "Expansion (≥50) Months"));
+        const belowLblZh = isCPI ? "低於 2.0% 月數比例" : (isUnemp ? "低於 4.0% 月數比例" : (isNFP ? "放緩期 (<150K) 月數" : "收縮期 (<50) 月數比例"));
+        const belowLblEn = isCPI ? "Months < 2.0% Target" : (isUnemp ? "Months < 4.0% Bench" : (isNFP ? "Cooling (<150K) Months" : "Contraction (<50) Months"));
+        const legAboveZh = isCPI ? "≥2.0% 通膨區" : (isUnemp ? "≥4.0% 偏高區" : (isNFP ? "≥150K 強勁區" : "≥50 景氣擴張"));
+        const legAboveEn = isCPI ? "≥2.0% Target" : (isUnemp ? "≥4.0% Higher" : (isNFP ? "≥150K Strong" : "≥50 Expansion"));
+        const legBelowZh = isCPI ? "<2.0% 溫和區" : (isUnemp ? "<4.0% 充分就業" : (isNFP ? "<150K 趨緩區" : "<50 景氣緊縮"));
+        const legBelowEn = isCPI ? "<2.0% Benign" : (isUnemp ? "<4.0% Low" : (isNFP ? "<150K Cooling" : "<50 Contraction"));
 
         const card = document.createElement("div");
         card.className = "company-summary-card";
@@ -3450,7 +3637,7 @@
               </div>
             </div>
             <div class="total-change-badge ${statusBadgeClass}">
-              <span>${st.latestVal.toFixed(isCPI && st.meta.region === 'TW' ? 2 : 1)}${valUnit}</span>
+              <span>${latestPrefix}${st.latestVal.toFixed(dec)}${valUnit}</span>
             </div>
           </div>
 
@@ -3472,15 +3659,15 @@
                 <span class="en">MoM Change / Period Diff</span>
               </span>
               <span class="metric-val" style="font-size: 0.92rem;">
-                <span class="${st.momDiff > 0 ? 'val-up' : (st.momDiff < 0 ? 'val-down' : '')}">${momSign}${st.momDiff.toFixed(2)}${valUnit}</span>
-                <span style="color:var(--text-muted); font-size:0.8rem;"> (${periodSign}${st.periodDiff.toFixed(2)}${valUnit})</span>
+                <span class="${st.momDiff > 0 ? 'val-up' : (st.momDiff < 0 ? 'val-down' : '')}">${momSign}${st.momDiff.toFixed(dec)}${valUnit}</span>
+                <span style="color:var(--text-muted); font-size:0.8rem;"> (${periodSign}${st.periodDiff.toFixed(dec)}${valUnit})</span>
               </span>
             </div>
 
             <div class="metric-box">
               <span class="metric-label">
-                <span class="zh">${isCPI ? '高於 2.0% 月數比例' : '擴張期 (≥50) 月數比例'}</span>
-                <span class="en">${isCPI ? 'Months ≥ 2.0% Target' : 'Expansion (≥50) Months'}</span>
+                <span class="zh">${aboveLblZh}</span>
+                <span class="en">${aboveLblEn}</span>
               </span>
               <span class="metric-val val-up">
                 ${st.aboveBenchmarkCount} <span class="zh">個月</span><span class="en">M</span>
@@ -3490,8 +3677,8 @@
 
             <div class="metric-box">
               <span class="metric-label">
-                <span class="zh">${isCPI ? '低於 2.0% 月數比例' : '收縮期 (<50) 月數比例'}</span>
-                <span class="en">${isCPI ? 'Months < 2.0% Target' : 'Contraction (<50) Months'}</span>
+                <span class="zh">${belowLblZh}</span>
+                <span class="en">${belowLblEn}</span>
               </span>
               <span class="metric-val val-down">
                 ${st.belowBenchmarkCount} <span class="zh">個月</span><span class="en">M</span>
@@ -3516,7 +3703,7 @@
                 <span class="en">Period Min ~ Max Range</span>
               </span>
               <span class="metric-val" style="font-size:0.9rem;">
-                ${st.minVal.toFixed(2)}${valUnit} ~ <strong>${st.maxVal.toFixed(2)}${valUnit}</strong>
+                ${st.minVal.toFixed(dec)}${valUnit} ~ <strong>${st.maxVal.toFixed(dec)}${valUnit}</strong>
               </span>
             </div>
           </div>
@@ -3529,13 +3716,13 @@
             <div class="bar-legend">
               <div class="legend-item">
                 <span class="legend-dot" style="background:var(--tw-up)"></span>
-                <span class="zh">${isCPI ? '≥2.0% 通膨區' : '≥50 景氣擴張'}: ${st.aboveBenchmarkCount}個月 (${st.aboveRatio.toFixed(0)}%)</span>
-                <span class="en">${isCPI ? '≥2.0% Target' : '≥50 Expansion'}: ${st.aboveBenchmarkCount}M (${st.aboveRatio.toFixed(0)}%)</span>
+                <span class="zh">${legAboveZh}: ${st.aboveBenchmarkCount}個月 (${st.aboveRatio.toFixed(0)}%)</span>
+                <span class="en">${legAboveEn}: ${st.aboveBenchmarkCount}M (${st.aboveRatio.toFixed(0)}%)</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot" style="background:var(--tw-down)"></span>
-                <span class="zh">${isCPI ? '<2.0% 溫和區' : '<50 景氣緊縮'}: ${st.belowBenchmarkCount}個月 (${st.belowRatio.toFixed(0)}%)</span>
-                <span class="en">${isCPI ? '<2.0% Benign' : '<50 Contraction'}: ${st.belowBenchmarkCount}M (${st.belowRatio.toFixed(0)}%)</span>
+                <span class="zh">${legBelowZh}: ${st.belowBenchmarkCount}個月 (${st.belowRatio.toFixed(0)}%)</span>
+                <span class="en">${legBelowEn}: ${st.belowBenchmarkCount}M (${st.belowRatio.toFixed(0)}%)</span>
               </div>
             </div>
           </div>
@@ -3550,13 +3737,24 @@
       "TW_CPI":      { zh: "台灣CPI",   en: "TW CPI" },
       "US_ISM_PMI":  { zh: "美製造PMI", en: "US Mfg PMI" },
       "US_ISM_NMI":  { zh: "美服務PMI", en: "US Svc PMI" },
-      "TW_PMI":      { zh: "台製造PMI", en: "TW Mfg PMI" }
+      "TW_PMI":      { zh: "台製造PMI", en: "TW Mfg PMI" },
+      "US_UNEMP":    { zh: "美國失業率", en: "US Unemp" },
+      "US_NFP":      { zh: "美國非農NFP", en: "US NFP" }
     };
 
     const macroChartHoverState = {
       cpiCanvas: -1,
-      pmiCanvas: -1
+      pmiCanvas: -1,
+      unempCanvas: -1,
+      nfpCanvas: -1
     };
+
+    function getMacroUnitAndDec(category, region) {
+      if (category === "CPI") return { u: "%", dec: region === "TW" ? 2 : 1 };
+      if (category === "UNEMP") return { u: "%", dec: 1 };
+      if (category === "NFP") return { u: "K", dec: 0 };
+      return { u: "", dec: 1 };
+    }
 
     function renderMacroLegendBar(legendId, categoryFilter) {
       const bar = document.getElementById(legendId);
@@ -3570,8 +3768,8 @@
       activeCodes.forEach(code => {
         const st = calculateMacroStats(code);
         if (!st) return;
-        const u = categoryFilter === "CPI" ? "%" : "";
-        const dec = (categoryFilter === "CPI" && st.meta.region === "TW") ? 2 : 1;
+        const { u, dec } = getMacroUnitAndDec(categoryFilter, st.meta.region);
+        const valPrefix = (categoryFilter === "NFP" && st.latestVal > 0) ? "+" : "";
         const momSign = st.momDiff > 0 ? "+" : "";
         const momColor = st.momDiff > 0 ? "var(--tw-up)" : (st.momDiff < 0 ? "var(--tw-down)" : "var(--text-muted)");
         html += `
@@ -3581,7 +3779,7 @@
               <span class="zh">${st.meta.nameZh}</span>
               <span class="en">${st.meta.nameEn}</span>
             </span>
-            <strong style="color:${st.meta.color}; font-size:0.85rem;">${st.latestVal.toFixed(dec)}${u}</strong>
+            <strong style="color:${st.meta.color}; font-size:0.85rem;">${valPrefix}${st.latestVal.toFixed(dec)}${u}</strong>
             <span style="font-size:0.74rem; color:${momColor};">(${momSign}${st.momDiff.toFixed(dec)}${u})</span>
           </div>
         `;
@@ -3590,7 +3788,8 @@
     }
 
     function renderMacroCanvasChart(canvasId, wrapperId, categoryFilter, benchmarkVal, benchmarkLabelZh, benchmarkLabelEn) {
-      const legendId = categoryFilter === "CPI" ? "cpiLegendBar" : "pmiLegendBar";
+      const legendMap = { CPI: "cpiLegendBar", PMI: "pmiLegendBar", UNEMP: "unempLegendBar", NFP: "nfpLegendBar" };
+      const legendId = legendMap[categoryFilter] || "pmiLegendBar";
       renderMacroLegendBar(legendId, categoryFilter);
 
       const canvas = document.getElementById(canvasId);
@@ -3630,6 +3829,12 @@
       if (categoryFilter === "CPI") {
         minVal = Math.min(minVal, 1.4);
         maxVal = Math.max(maxVal, 3.2);
+      } else if (categoryFilter === "UNEMP") {
+        minVal = Math.min(minVal, 3.5);
+        maxVal = Math.max(maxVal, 4.7);
+      } else if (categoryFilter === "NFP") {
+        minVal = Math.min(minVal, -50);
+        maxVal = Math.max(maxVal, 250);
       } else {
         minVal = Math.min(minVal, 48.0);
         maxVal = Math.max(maxVal, 58.0);
@@ -3685,6 +3890,40 @@
           ctx.fillStyle = state.theme === "dark" ? "rgba(239, 68, 68, 0.06)" : "rgba(220, 38, 38, 0.06)";
           ctx.fillRect(padding.left, padding.top, plotW, Math.max(0, y30 - padding.top));
         }
+      } else if (categoryFilter === "UNEMP") {
+        // Full employment comfort zone: 3.5% to 4.2%
+        const yTop42 = getY(Math.min(yMax, 4.2));
+        const yBot35 = getY(Math.max(yMin, 3.5));
+        if (yBot35 > yTop42) {
+          ctx.fillStyle = state.theme === "dark" ? "rgba(34, 197, 94, 0.07)" : "rgba(22, 163, 74, 0.07)";
+          ctx.fillRect(padding.left, yTop42, plotW, yBot35 - yTop42);
+        }
+        if (yMax > 4.5) {
+          const y45 = getY(4.5);
+          ctx.fillStyle = state.theme === "dark" ? "rgba(239, 68, 68, 0.07)" : "rgba(220, 38, 38, 0.07)";
+          ctx.fillRect(padding.left, padding.top, plotW, Math.max(0, y45 - padding.top));
+        }
+      } else if (categoryFilter === "NFP") {
+        // Goldilocks zone: +100K to +200K
+        const yTop200 = getY(Math.min(yMax, 200));
+        const yBot100 = getY(Math.max(yMin, 100));
+        if (yBot100 > yTop200) {
+          ctx.fillStyle = state.theme === "dark" ? "rgba(34, 197, 94, 0.07)" : "rgba(22, 163, 74, 0.07)";
+          ctx.fillRect(padding.left, yTop200, plotW, yBot100 - yTop200);
+        }
+        // Contraction zone: < 0K
+        if (yMin < 0) {
+          const y0 = getY(0);
+          ctx.fillStyle = state.theme === "dark" ? "rgba(239, 68, 68, 0.08)" : "rgba(220, 38, 38, 0.08)";
+          ctx.fillRect(padding.left, Math.max(padding.top, y0), plotW, (padding.top + plotH) - Math.max(padding.top, y0));
+          // Solid 0K baseline
+          ctx.strokeStyle = "rgba(239, 68, 68, 0.5)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padding.left, y0);
+          ctx.lineTo(width - padding.right, y0);
+          ctx.stroke();
+        }
       } else {
         // PMI Expansion Zone (>= 50.0) vs Contraction Zone (< 50.0)
         const y50 = getY(50.0);
@@ -3717,14 +3956,18 @@
         ctx.lineTo(width - padding.right, y);
         ctx.stroke();
 
-        const lbl = categoryFilter === "CPI" ? `${v.toFixed(1)}%` : v.toFixed(1);
+        const lbl = (categoryFilter === "CPI" || categoryFilter === "UNEMP")
+          ? `${v.toFixed(1)}%`
+          : (categoryFilter === "NFP" ? `${v > 0 ? '+' : ''}${Math.round(v)}K` : v.toFixed(1));
         ctx.fillText(lbl, padding.left - 8, y);
       }
 
-      // 3. Benchmark Threshold Dashed Line (2.0% for CPI, 50.0 for PMI)
+      // 3. Benchmark Threshold Dashed Line
       if (benchmarkVal >= yMin && benchmarkVal <= yMax) {
         const by = getY(benchmarkVal);
-        ctx.strokeStyle = categoryFilter === "CPI" ? "#f59e0b" : "#f43f5e";
+        const benchStroke = categoryFilter === "CPI" ? "#f59e0b" : (categoryFilter === "UNEMP" ? "#06b6d4" : (categoryFilter === "NFP" ? "#a855f7" : "#f43f5e"));
+        const benchTextCol = categoryFilter === "CPI" ? "#fbbf24" : (categoryFilter === "UNEMP" ? "#22d3ee" : (categoryFilter === "NFP" ? "#c084fc" : "#fb7185"));
+        ctx.strokeStyle = benchStroke;
         ctx.lineWidth = 2.0;
         ctx.setLineDash([6, 4]);
         ctx.beginPath();
@@ -3738,7 +3981,7 @@
         const tw = ctx.measureText(benchText).width;
         ctx.fillStyle = state.theme === "dark" ? "rgba(15, 23, 42, 0.88)" : "rgba(255, 255, 255, 0.92)";
         ctx.fillRect(padding.left + 6, by - 19, tw + 10, 16);
-        ctx.fillStyle = categoryFilter === "CPI" ? "#fbbf24" : "#fb7185";
+        ctx.fillStyle = benchTextCol;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillText(benchText, padding.left + 11, by - 11);
@@ -3828,8 +4071,8 @@
         const lastPt = s.pts[s.pts.length - 1];
         const lx = getX(s.pts.length - 1);
         const ly = getY(lastPt.value);
-        const unitStr = categoryFilter === "CPI" ? "%" : "";
-        const dec = (categoryFilter === "CPI" && s.meta.region === "TW") ? 2 : 1;
+        const { u: unitStr, dec } = getMacroUnitAndDec(categoryFilter, s.meta.region);
+        const valPrefix = (categoryFilter === "NFP" && lastPt.value > 0) ? "+" : "";
         const shortName = SHORT_MACRO_NAMES[s.code]
           ? (state.lang === "zh" ? SHORT_MACRO_NAMES[s.code].zh : SHORT_MACRO_NAMES[s.code].en)
           : s.meta.code;
@@ -3839,7 +4082,7 @@
           origX: lx,
           origY: ly,
           labelY: ly,
-          text: `${shortName} ${lastPt.value.toFixed(dec)}${unitStr}`
+          text: `${shortName} ${valPrefix}${lastPt.value.toFixed(dec)}${unitStr}`
         });
       });
 
@@ -3898,7 +4141,8 @@
       const tooltip = document.getElementById(tooltipId);
       if (!canvas || !wrapper || !tooltip) return;
 
-      const benchmarkVal = categoryFilter === "CPI" ? 2.0 : 50.0;
+      const benchMap = { CPI: 2.0, PMI: 50.0, UNEMP: 4.0, NFP: 150 };
+      const benchmarkVal = benchMap[categoryFilter] !== undefined ? benchMap[categoryFilter] : 50.0;
 
       canvas.addEventListener("mousemove", (e) => {
         const rect = wrapper.getBoundingClientRect();
@@ -3932,8 +4176,8 @@
           const prevVal = idx > 0 ? series[idx - 1].value : curVal;
           const diff = curVal - prevVal;
           const sign = diff > 0 ? "+" : "";
-          const u = categoryFilter === "CPI" ? "%" : "";
-          const dec = (categoryFilter === "CPI" && ind.region === "TW") ? 2 : 1;
+          const { u, dec } = getMacroUnitAndDec(categoryFilter, ind.region);
+          const valPrefix = (categoryFilter === "NFP" && curVal > 0) ? "+" : "";
           const name = state.lang === "zh" ? ind.nameZh : ind.nameEn;
           html += `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:0.2rem;">
@@ -3942,7 +4186,7 @@
                 ${name}
               </span>
               <span>
-                <strong style="color:${ind.color};">${curVal.toFixed(dec)}${u}</strong>
+                <strong style="color:${ind.color};">${valPrefix}${curVal.toFixed(dec)}${u}</strong>
                 <span style="font-size:0.72rem; color:var(--text-muted);">(${sign}${diff.toFixed(dec)}${u})</span>
               </span>
             </div>
@@ -4003,32 +4247,38 @@
           zh: "最新公布數值",
           en: "Latest Reading",
           render: (s) => {
-            const u = s.meta.category === "CPI" ? "%" : "";
-            return `<strong>${s.latestVal.toFixed(2)}${u}</strong> (${s.endMonth})`;
+            const { u, dec } = getMacroUnitAndDec(s.meta.category, s.meta.region);
+            const pfx = (s.meta.category === "NFP" && s.latestVal > 0) ? "+" : "";
+            return `<strong>${pfx}${s.latestVal.toFixed(dec)}${u}</strong> (${s.endMonth})`;
           }
         },
         {
           zh: "較上月變動 (MoM Diff)",
           en: "MoM Change",
           render: (s) => {
-            const u = s.meta.category === "CPI" ? "%" : "";
+            const { u, dec } = getMacroUnitAndDec(s.meta.category, s.meta.region);
             const cls = s.momDiff > 0 ? "val-up" : (s.momDiff < 0 ? "val-down" : "");
             const sign = s.momDiff > 0 ? "+" : "";
-            return `<span class="${cls}">${sign}${s.momDiff.toFixed(2)}${u}</span>`;
+            return `<span class="${cls}">${sign}${s.momDiff.toFixed(dec)}${u}</span>`;
           }
         },
         {
           zh: "觀察期間起訖變動",
           en: "Period Start → Latest",
           render: (s) => {
-            const u = s.meta.category === "CPI" ? "%" : "";
-            return `${s.startVal.toFixed(2)}${u} → <strong>${s.latestVal.toFixed(2)}${u}</strong>`;
+            const { u, dec } = getMacroUnitAndDec(s.meta.category, s.meta.region);
+            return `${s.startVal.toFixed(dec)}${u} → <strong>${s.latestVal.toFixed(dec)}${u}</strong>`;
           }
         },
         {
           zh: "關鍵參考基準線",
           en: "Reference Benchmark",
-          render: (s) => s.meta.category === "CPI" ? `2.0% <span class="zh">(央行目標)</span><span class="en">(Target)</span>` : `50.0 <span class="zh">(榮枯線)</span><span class="en">(Threshold)</span>`
+          render: (s) => {
+            if (s.meta.category === "CPI") return `2.0% <span class="zh">(央行目標)</span><span class="en">(Target)</span>`;
+            if (s.meta.category === "UNEMP") return `4.0% <span class="zh">(充分就業)</span><span class="en">(Full Emp)</span>`;
+            if (s.meta.category === "NFP") return `+150K <span class="zh">(穩健門檻)</span><span class="en">(Healthy)</span>`;
+            return `50.0 <span class="zh">(榮枯線)</span><span class="en">(Threshold)</span>`;
+          }
         },
         {
           zh: "高於基準線月數 (比例)",
@@ -4054,8 +4304,8 @@
           zh: "期間最高 ~ 最低極值",
           en: "Period Min ~ Max",
           render: (s) => {
-            const u = s.meta.category === "CPI" ? "%" : "";
-            return `${s.minVal.toFixed(2)}${u} ~ ${s.maxVal.toFixed(2)}${u}`;
+            const { u, dec } = getMacroUnitAndDec(s.meta.category, s.meta.region);
+            return `${s.minVal.toFixed(dec)}${u} ~ ${s.maxVal.toFixed(dec)}${u}`;
           }
         }
       ];
@@ -4094,6 +4344,8 @@
         const usPmi = MACRO_INDICATORS["US_ISM_PMI"].values[i];
         const usNmi = MACRO_INDICATORS["US_ISM_NMI"].values[i];
         const twPmi = MACRO_INDICATORS["TW_PMI"].values[i];
+        const usUnemp = MACRO_INDICATORS["US_UNEMP"].values[i];
+        const usNfp = MACRO_INDICATORS["US_NFP"].values[i];
 
         const bothExpanding = usPmi >= 50.0 && twPmi >= 50.0;
         const cpiMod = usCpi <= 2.4 && twCpi <= 2.0;
@@ -4113,6 +4365,7 @@
           badgeCls = "badge-flat";
         }
 
+        const nfpPrefix = usNfp > 0 ? "+" : "";
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${m}</strong></td>
@@ -4122,6 +4375,8 @@
           <td class="${usPmi >= 50 ? 'val-up' : 'val-down'}"><strong>${usPmi.toFixed(1)}</strong></td>
           <td class="${usNmi >= 50 ? 'val-up' : 'val-down'}">${usNmi.toFixed(1)}</td>
           <td class="${twPmi >= 50 ? 'val-up' : 'val-down'}"><strong>${twPmi.toFixed(1)}</strong></td>
+          <td class="${usUnemp > 4.4 ? 'val-up' : 'val-down'}"><strong>${usUnemp.toFixed(1)}%</strong></td>
+          <td class="${usNfp >= 100 ? 'val-up' : (usNfp < 0 ? 'val-down' : '')}"><strong>${nfpPrefix}${Math.round(usNfp)}K</strong></td>
           <td>
             <span class="streak-badge ${badgeCls}">
               <span class="zh">${noteZh}</span>
@@ -4134,20 +4389,20 @@
     }
 
     function exportMacroCSV() {
-      let csv = "\uFEFFMonth,US_CPI_YoY_%,US_Core_CPI_YoY_%,TW_CPI_YoY_%,US_ISM_Mfg_PMI,US_ISM_Services_PMI,TW_Mfg_PMI\n";
+      let csv = "\uFEFFMonth,US_CPI_YoY_%,US_Core_CPI_YoY_%,TW_CPI_YoY_%,US_ISM_Mfg_PMI,US_ISM_Services_PMI,TW_Mfg_PMI,US_Unemployment_%,US_Nonfarm_Payrolls_K\n";
       const total = MACRO_MONTHS.length;
       const count = Math.min(total, macroState.horizonMonths);
       const startIdx = total - count;
 
       for (let i = startIdx; i < total; i++) {
-        csv += `${MACRO_MONTHS[i]},${MACRO_INDICATORS["US_CPI"].values[i]},${MACRO_INDICATORS["US_CORE_CPI"].values[i]},${MACRO_INDICATORS["TW_CPI"].values[i]},${MACRO_INDICATORS["US_ISM_PMI"].values[i]},${MACRO_INDICATORS["US_ISM_NMI"].values[i]},${MACRO_INDICATORS["TW_PMI"].values[i]}\n`;
+        csv += `${MACRO_MONTHS[i]},${MACRO_INDICATORS["US_CPI"].values[i]},${MACRO_INDICATORS["US_CORE_CPI"].values[i]},${MACRO_INDICATORS["TW_CPI"].values[i]},${MACRO_INDICATORS["US_ISM_PMI"].values[i]},${MACRO_INDICATORS["US_ISM_NMI"].values[i]},${MACRO_INDICATORS["TW_PMI"].values[i]},${MACRO_INDICATORS["US_UNEMP"].values[i]},${MACRO_INDICATORS["US_NFP"].values[i]}\n`;
       }
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `US_TW_Macro_CPI_PMI_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `US_TW_Macro_CPI_PMI_Jobs_Report_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4158,6 +4413,8 @@
       renderMacroSummaryCards();
       renderMacroCanvasChart("cpiCanvas", "cpiCanvasWrapper", "CPI", 2.0, "2.0% 央行目標線", "2.0% Target");
       renderMacroCanvasChart("pmiCanvas", "pmiCanvasWrapper", "PMI", 50.0, "50.0 景氣榮枯線", "50.0 Threshold");
+      renderMacroCanvasChart("unempCanvas", "unempCanvasWrapper", "UNEMP", 4.0, "4.0% 充分就業基準", "4.0% Full Emp");
+      renderMacroCanvasChart("nfpCanvas", "nfpCanvasWrapper", "NFP", 150, "+150K 穩健成長線", "+150K Healthy");
       renderMacroComparisonTable();
       renderMacroHistoryTable();
     }
@@ -4450,9 +4707,10 @@
       const btnMacroAll = document.getElementById("btnMacroAll");
       const btnMacroCPIOnly = document.getElementById("btnMacroCPIOnly");
       const btnMacroPMIOnly = document.getElementById("btnMacroPMIOnly");
+      const btnMacroJobsOnly = document.getElementById("btnMacroJobsOnly");
       if (btnMacroAll) {
         btnMacroAll.addEventListener("click", () => {
-          macroState.selectedSeries = ["US_CPI", "US_CORE_CPI", "TW_CPI", "US_ISM_PMI", "US_ISM_NMI", "TW_PMI"];
+          macroState.selectedSeries = ["US_CPI", "US_CORE_CPI", "TW_CPI", "US_ISM_PMI", "US_ISM_NMI", "TW_PMI", "US_UNEMP", "US_NFP"];
           renderMacroChips();
           updateMacroViews();
         });
@@ -4467,6 +4725,13 @@
       if (btnMacroPMIOnly) {
         btnMacroPMIOnly.addEventListener("click", () => {
           macroState.selectedSeries = ["US_ISM_PMI", "US_ISM_NMI", "TW_PMI"];
+          renderMacroChips();
+          updateMacroViews();
+        });
+      }
+      if (btnMacroJobsOnly) {
+        btnMacroJobsOnly.addEventListener("click", () => {
+          macroState.selectedSeries = ["US_UNEMP", "US_NFP"];
           renderMacroChips();
           updateMacroViews();
         });
@@ -4503,6 +4768,8 @@
       initListeners();
       bindMacroChartTooltip("cpiCanvas", "cpiCanvasWrapper", "cpiTooltip", "CPI", "2.0% 央行目標線", "2.0% Target");
       bindMacroChartTooltip("pmiCanvas", "pmiCanvasWrapper", "pmiTooltip", "PMI", "50.0 景氣榮枯線", "50.0 Threshold");
+      bindMacroChartTooltip("unempCanvas", "unempCanvasWrapper", "unempTooltip", "UNEMP", "4.0% 充分就業基準", "4.0% Full Emp");
+      bindMacroChartTooltip("nfpCanvas", "nfpCanvasWrapper", "nfpTooltip", "NFP", "+150K 穩健成長線", "+150K Healthy");
       applyPeriodDays(20);
       tryAutoFetchLocalData();
     });

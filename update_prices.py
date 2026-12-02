@@ -8,9 +8,10 @@ Fetches from:
    - Taiwan Big 5 (2330, 2454, 2317, 2382, 2308) & TAIEX (^TWII)
    - US Major Indices: S&P 500 (^GSPC), PHLX Semiconductor (^SOX), Nasdaq (^IXIC), Dow Jones (^DJI)
    - US Stocks & ETFs (VT, VTI, BND, TSM, NVDA, GOOGL)
-2. U.S. Bureau of Labor Statistics (BLS) Official Public API v1 (Monthly CPI)
-   - Series CUUR0000SA0 (US Headline CPI) & CUUR0000SA0L1E (US Core CPI)
-   - Automatically calculates Year-over-Year (YoY %) inflation rates
+2. U.S. Bureau of Labor Statistics (BLS) Official Public API v1 (Monthly CPI & Employment)
+   - Series CUUR0000SA0 (US Headline CPI) & CUUR0000SA0L1E (US Core CPI) -> YoY %
+   - Series LNS14000000 (US Unemployment Rate %)
+   - Series CES0000000001 (US Total Nonfarm Payrolls, monthly change in thousands K)
 
 ==========================================================================
 【重要註解：股價與 CPI/PMI 自動更新機制說明 (Auto-Update Annotation)】
@@ -77,7 +78,9 @@ DEFAULT_MACRO_DATA = {
         "TW_CPI":      [1.69, 2.08, 2.10, 2.66, 1.58, 2.14, 2.03, 1.92, 1.85, 2.15, 2.05, 1.88, 1.79, 1.82, 1.90, 2.25, 1.65, 1.78, 1.84, 1.76, 1.81, 1.94, 1.85, 1.78],
         "US_ISM_PMI":  [46.5, 48.4, 49.3, 50.9, 50.3, 49.8, 50.4, 51.2, 51.8, 52.1, 51.5, 52.4, 52.8, 53.1, 52.6, 53.4, 53.9, 53.2, 52.7, 53.5, 54.1, 53.8, 54.2, 54.6],
         "US_ISM_NMI":  [56.0, 52.1, 54.1, 52.8, 53.5, 53.1, 52.6, 53.8, 54.2, 54.5, 53.9, 54.8, 55.1, 54.7, 55.3, 54.9, 55.4, 55.0, 54.6, 55.2, 55.8, 55.5, 56.1, 56.3],
-        "TW_PMI":      [50.0, 51.4, 50.8, 48.7, 54.0, 53.6, 54.2, 55.1, 55.8, 54.9, 54.3, 55.2, 56.0, 55.7, 56.4, 55.9, 56.8, 56.2, 55.5, 56.9, 57.4, 56.8, 57.2, 57.5]
+        "TW_PMI":      [50.0, 51.4, 50.8, 48.7, 54.0, 53.6, 54.2, 55.1, 55.8, 54.9, 54.3, 55.2, 56.0, 55.7, 56.4, 55.9, 56.8, 56.2, 55.5, 56.9, 57.4, 56.8, 57.2, 57.5],
+        "US_UNEMP":    [4.1, 4.2, 4.1, 4.0, 4.1, 4.2, 4.2, 4.2, 4.1, 4.2, 4.2, 4.1, 4.1, 4.2, 4.1, 4.0, 4.1, 4.1, 4.2, 4.1, 4.1, 4.2, 4.1, 4.2],
+        "US_NFP":      [43, 212, 256, 143, 151, 185, 177, 139, 147, 114, 159, 223, 168, 192, 175, 162, 154, 180, 148, 172, 165, 158, 145, 160]
     }
 }
 
@@ -120,21 +123,18 @@ def fetch_yahoo_history(symbol_yahoo, range_str="1y"):
         print(f"[-] Error fetching {symbol_yahoo}: {e}", file=sys.stderr)
         return []
 
-def fetch_bls_cpi_yoy(series_id):
+def fetch_bls_series_map(series_id):
     """
-    [自動更新註解] 從美國勞工統計局 (BLS) 官方公開 API 抓取最新 CPI 指數並計算 YoY 年增率 (%)
-    - CUUR0000SA0: 美國整體 CPI (US Headline CPI)
-    - CUUR0000SA0L1E: 美國核心 CPI (US Core CPI)
+    從美國勞工統計局 (BLS) 官方公開 API v1 抓取原始月度序列 (YYYY-MM -> float)
     """
     url = f"https://api.bls.gov/publicAPI/v1/timeseries/data/{series_id}"
     try:
         req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
             if payload.get("status") != "REQUEST_SUCCEEDED":
                 return {}
             raw_list = payload.get("Results", {}).get("series", [{}])[0].get("data", [])
-            # 建立 YYYY-MM -> 指數值 對照表
             index_map = {}
             for item in raw_list:
                 period = item.get("period", "")
@@ -142,40 +142,66 @@ def fetch_bls_cpi_yoy(series_id):
                 if period.startswith("M") and period != "M13" and val_str not in ("-", "", "None"):
                     ym = f"{item['year']}-{period[1:]}"
                     index_map[ym] = float(val_str)
-            # 計算 YoY 年增率 (%) = (當月指數 - 去年同月指數) / 去年同月指數 * 100
-            yoy_map = {}
-            for ym, val in index_map.items():
-                yr, mo = ym.split("-")
-                prev_ym = f"{int(yr) - 1}-{mo}"
-                if prev_ym in index_map and index_map[prev_ym] > 0:
-                    yoy_map[ym] = round(((val - index_map[prev_ym]) / index_map[prev_ym]) * 100, 1)
-            return yoy_map
+            return index_map
     except Exception as e:
         print(f"[-] Note: BLS API ({series_id}) skipped/fallback: {e}", file=sys.stderr)
         return {}
 
+def fetch_bls_cpi_yoy(series_id):
+    """
+    [自動更新註解] 從美國勞工統計局 (BLS) 官方公開 API 抓取最新 CPI 指數並計算 YoY 年增率 (%)
+    - CUUR0000SA0: 美國整體 CPI (US Headline CPI)
+    - CUUR0000SA0L1E: 美國核心 CPI (US Core CPI)
+    """
+    index_map = fetch_bls_series_map(series_id)
+    yoy_map = {}
+    for ym, val in index_map.items():
+        yr, mo = ym.split("-")
+        prev_ym = f"{int(yr) - 1}-{mo}"
+        if prev_ym in index_map and index_map[prev_ym] > 0:
+            yoy_map[ym] = round(((val - index_map[prev_ym]) / index_map[prev_ym]) * 100, 1)
+    return yoy_map
+
+def fetch_bls_nfp_mom(series_id="CES0000000001"):
+    """
+    [自動更新註解] 從美國勞工統計局 (BLS) 抓取非農就業總人數並計算月增人數 (單位：千人 K)
+    - CES0000000001: Total Nonfarm Payrolls (Thousands of Persons, Seasonally Adjusted)
+    """
+    level_map = fetch_bls_series_map(series_id)
+    mom_map = {}
+    for ym, val in level_map.items():
+        yr, mo = map(int, ym.split("-"))
+        py, pm = (yr - 1, 12) if mo == 1 else (yr, mo - 1)
+        prev_ym = f"{py}-{pm:02d}"
+        if prev_ym in level_map:
+            mom_map[ym] = round(val - level_map[prev_ym], 1)
+    return mom_map
+
 def build_updated_macro_data():
     """
-    整合最新 BLS 官方 CPI 年增率與內建月度序列
+    整合最新 BLS 官方 CPI 年增率、失業率 (LNS14000000) 與非農就業月增 (CES0000000001)
     """
     macro = json.loads(json.dumps(DEFAULT_MACRO_DATA))
     macro["lastUpdated"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    print("[+] Checking U.S. BLS Public API for latest CPI / Core CPI YoY...", end=" ", flush=True)
+    print("[+] Checking U.S. BLS Public API for latest CPI, Unemployment & NFP...", end=" ", flush=True)
     cpi_yoy = fetch_bls_cpi_yoy("CUUR0000SA0")
     core_yoy = fetch_bls_cpi_yoy("CUUR0000SA0L1E")
+    unemp_map = fetch_bls_series_map("LNS14000000")
+    nfp_mom = fetch_bls_nfp_mom("CES0000000001")
 
     updated_pts = 0
-    if cpi_yoy:
-        for idx, ym in enumerate(macro["months"]):
-            if ym in cpi_yoy:
-                macro["series"]["US_CPI"][idx] = cpi_yoy[ym]
-                updated_pts += 1
-    if core_yoy:
-        for idx, ym in enumerate(macro["months"]):
-            if ym in core_yoy:
-                macro["series"]["US_CORE_CPI"][idx] = core_yoy[ym]
-                updated_pts += 1
+    for src_map, key in [
+        (cpi_yoy, "US_CPI"),
+        (core_yoy, "US_CORE_CPI"),
+        (unemp_map, "US_UNEMP"),
+        (nfp_mom, "US_NFP"),
+    ]:
+        if src_map:
+            for idx, ym in enumerate(macro["months"]):
+                if ym in src_map:
+                    macro["series"][key][idx] = src_map[ym]
+                    updated_pts += 1
 
     if updated_pts > 0:
         print(f"OK (Synced {updated_pts} monthly data points from U.S. BLS API)")

@@ -181,8 +181,8 @@ git push -u origin main
 | **NVDA** | US (USD) | **輝達 (NVIDIA)** | **NVIDIA** | AI 算力與 GPU 加速運算霸主 | `#84cc16` | **預設啟用** |
 | **GOOGL** | US (USD) | **Google (Alphabet)** | **Google (Alphabet)** | 雲端、搜尋與 Gemini AI 巨頭 | `#eab308` | **預設啟用** |
 
-### 🌐 總經景氣指標分頁：CPI 與 PMI 專頁 (Macro CPI & PMI Index Tab)
-頁面頂部內建雙分頁切換器（`台美股波段與大盤結構分析` ⇄ `總經景氣指標：CPI 與 PMI 專頁`），支援 6 項核心美台總經指標、24 個月趨勢圖（配備頂部中文圖例列、右側防重疊引線標籤、高對比月份軸與滑鼠懸停十字線提示框）、景氣四象限配置時鐘與 CSV 匯出：
+### 🌐 總經景氣指標分頁：CPI、PMI 與美國就業專頁 (Macro CPI, PMI & Jobs Tab)
+頁面頂部內建雙分頁切換器（`台美股波段與大盤結構分析` ⇄ `總經景氣指標：CPI、PMI 與就業專頁`），支援 8 項核心美台總經指標、24 個月趨勢圖（配備頂部中文圖例列、右側防重疊引線標籤、高對比月份軸與滑鼠懸停十字線提示框）、景氣四象限配置時鐘與 CSV 匯出：
 
 | 指標代號 | 區域/類別 | 中文名稱 | 英文名稱 | 關鍵榮枯/目標基準線 | 代表色 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -192,6 +192,8 @@ git push -u origin main
 | **US_ISM_PMI** | US · PMI (Index) | **美國 ISM 製造業 PMI** | **US ISM Manufacturing PMI** | **50.0 (景氣榮枯分水嶺)** | `#38bdf8` |
 | **US_ISM_NMI** | US · PMI (Index) | **美國 ISM 服務業 PMI** | **US ISM Services PMI** | **50.0 (景氣榮枯分水嶺)** | `#6366f1` |
 | **TW_PMI** | TW · PMI (Index) | **台灣製造業 PMI (CIER)** | **TW Manufacturing PMI** | **50.0 (景氣榮枯分水嶺)** | `#10b981` |
+| **US_UNEMP** | US · UNEMP (%) | **美國失業率** | **US Unemployment Rate** | **4.0% (充分就業基準)** | `#06b6d4` |
+| **US_NFP** | US · NFP (K) | **美國非農就業新增 (NFP)** | **US Nonfarm Payrolls (MoM)** | **+150K (穩健成長門檻) / 0K** | `#a855f7` |
 
 ---
 
@@ -254,7 +256,8 @@ git push -u origin main
 | **🇺🇸 美國 ISM 服務業 PMI** | 美國供應管理協會 (ISM) | 每月 **第 3 個營業日** 22:00 / 23:00 | 隨 `latest_market_data.json` (`__MACRO_DATA__`) 同步 |
 | **🇹🇼 台灣製造業 PMI** | 中華經濟研究院 (CIER) | 每月 **月初（約 1～3 日）** 14:00 | 隨 `latest_market_data.json` (`__MACRO_DATA__`) 同步 |
 | **🇹🇼 台灣 CPI 年增率** | 行政院主計總處 (DGBAS) | 每月 **上旬（約 5～8 日）** 16:00 | 隨 `latest_market_data.json` (`__MACRO_DATA__`) 同步 |
-| **🇺🇸 美國 CPI / 核心 CPI** | 美國勞工統計局 (BLS) | 每月 **中旬（約 10～15 日）** 20:30 / 21:30 | **`update_prices.py` 連線官方 BLS API 自動換算更新** |
+| **🇺🇸 美國 CPI / 核心 CPI** | 美國勞工統計局 (BLS) | 每月 **中旬（約 10～15 日）** 20:30 / 21:30 | **`update_prices.py` 連線官方 BLS API (`CUUR0000SA0` / `CUUR0000SA0L1E`) 自動更新** |
+| **🇺🇸 美國失業率 & 非農就業 (NFP)** | 美國勞工統計局 (BLS) | 每月 **第 1 個星期五** 20:30 / 21:30 | **`update_prices.py` 連線官方 BLS API (`LNS14000000` / `CES0000000001`) 自動更新** |
 
 ---
 
