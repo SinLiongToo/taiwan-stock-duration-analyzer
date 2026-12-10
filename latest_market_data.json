@@ -9,17 +9,10 @@
     "weight": 0.345,
     "isBenchmark": false,
     "isDefault": true,
-    "latestDate": "2026-12-08",
-    "latestClose": 2130.0,
-    "count": 242,
+    "latestDate": "2026-12-10",
+    "latestClose": 2110.0,
+    "count": 243,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 1480.0,
-        "high": 1500.0,
-        "low": 1480.0,
-        "volume": 24235825
-      },
       {
         "date": "2025-12-10",
         "close": 1505.0,
@@ -1706,6 +1699,20 @@
         "high": 2150.0,
         "low": 2105.0,
         "volume": 36599794
+      },
+      {
+        "date": "2026-12-09",
+        "close": 2120.0,
+        "high": 2135.0,
+        "low": 2100.0,
+        "volume": 24644380
+      },
+      {
+        "date": "2026-12-10",
+        "close": 2110.0,
+        "high": 2160.0,
+        "low": 2110.0,
+        "volume": 25142663
       }
     ]
   },
@@ -1719,17 +1726,10 @@
     "weight": 0.035,
     "isBenchmark": false,
     "isDefault": true,
-    "latestDate": "2026-12-08",
-    "latestClose": 3775.0,
-    "count": 242,
+    "latestDate": "2026-12-10",
+    "latestClose": 3795.0,
+    "count": 243,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 1420.0,
-        "high": 1440.0,
-        "low": 1415.0,
-        "volume": 4993367
-      },
       {
         "date": "2025-12-10",
         "close": 1460.0,
@@ -3416,6 +3416,20 @@
         "high": 3865.0,
         "low": 3660.0,
         "volume": 7672051
+      },
+      {
+        "date": "2026-12-09",
+        "close": 3605.0,
+        "high": 3790.0,
+        "low": 3605.0,
+        "volume": 7335791
+      },
+      {
+        "date": "2026-12-10",
+        "close": 3795.0,
+        "high": 3830.0,
+        "low": 3710.0,
+        "volume": 6424226
       }
     ]
   },
@@ -3429,17 +3443,10 @@
     "weight": 0.042,
     "isBenchmark": false,
     "isDefault": false,
-    "latestDate": "2026-12-08",
-    "latestClose": 217.0,
-    "count": 242,
+    "latestDate": "2026-12-10",
+    "latestClose": 213.0,
+    "count": 243,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 235.0,
-        "high": 236.5,
-        "low": 232.0,
-        "volume": 53342004
-      },
       {
         "date": "2025-12-10",
         "close": 233.5,
@@ -5126,6 +5133,20 @@
         "high": 218.0,
         "low": 211.0,
         "volume": 30527021
+      },
+      {
+        "date": "2026-12-09",
+        "close": 215.5,
+        "high": 218.5,
+        "low": 213.0,
+        "volume": 21132247
+      },
+      {
+        "date": "2026-12-10",
+        "close": 213.0,
+        "high": 219.5,
+        "low": 213.0,
+        "volume": 25268906
       }
     ]
   },
@@ -5139,17 +5160,10 @@
     "weight": 0.015,
     "isBenchmark": false,
     "isDefault": false,
-    "latestDate": "2026-12-08",
-    "latestClose": 266.5,
-    "count": 242,
+    "latestDate": "2026-12-10",
+    "latestClose": 268.0,
+    "count": 243,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 296.0,
-        "high": 301.5,
-        "low": 293.5,
-        "volume": 14925284
-      },
       {
         "date": "2025-12-10",
         "close": 292.5,
@@ -6836,6 +6850,20 @@
         "high": 270.5,
         "low": 262.5,
         "volume": 6684031
+      },
+      {
+        "date": "2026-12-09",
+        "close": 268.5,
+        "high": 271.0,
+        "low": 265.0,
+        "volume": 7236099
+      },
+      {
+        "date": "2026-12-10",
+        "close": 268.0,
+        "high": 273.0,
+        "low": 268.0,
+        "volume": 5953960
       }
     ]
   },
@@ -6849,17 +6877,10 @@
     "weight": 0.013,
     "isBenchmark": false,
     "isDefault": false,
-    "latestDate": "2026-12-08",
-    "latestClose": 1075.0,
-    "count": 242,
+    "latestDate": "2026-12-10",
+    "latestClose": 1045.0,
+    "count": 243,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 971.0,
-        "high": 980.0,
-        "low": 966.0,
-        "volume": 7569165
-      },
       {
         "date": "2025-12-10",
         "close": 968.0,
@@ -8546,6 +8567,20 @@
         "high": 1080.0,
         "low": 1030.0,
         "volume": 15099700
+      },
+      {
+        "date": "2026-12-09",
+        "close": 1040.0,
+        "high": 1080.0,
+        "low": 1025.0,
+        "volume": 10597092
+      },
+      {
+        "date": "2026-12-10",
+        "close": 1045.0,
+        "high": 1090.0,
+        "low": 1040.0,
+        "volume": 10975046
       }
     ]
   },
@@ -8559,17 +8594,10 @@
     "weight": 1.0,
     "isBenchmark": true,
     "isDefault": false,
-    "latestDate": "2026-12-08",
-    "latestClose": 38976.81,
-    "count": 241,
+    "latestDate": "2026-12-10",
+    "latestClose": 38880.12,
+    "count": 242,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 28182.6,
-        "high": 28390.24,
-        "low": 28157.27,
-        "volume": 4898300
-      },
       {
         "date": "2025-12-10",
         "close": 28400.73,
@@ -10249,6 +10277,20 @@
         "high": 39253.95,
         "low": 38243.98,
         "volume": 2763400
+      },
+      {
+        "date": "2026-12-09",
+        "close": 38633.29,
+        "high": 38967.33,
+        "low": 38323.2,
+        "volume": 2677200
+      },
+      {
+        "date": "2026-12-10",
+        "close": 38880.12,
+        "high": 39600.83,
+        "low": 38738.29,
+        "volume": 0
       }
     ]
   },
@@ -10263,16 +10305,9 @@
     "isBenchmark": true,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 7224.36,
-    "count": 252,
+    "latestClose": 7258.07,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 6840.51,
-        "high": 6864.92,
-        "low": 6837.43,
-        "volume": 4508050000
-      },
       {
         "date": "2025-12-10",
         "close": 6886.68,
@@ -12025,10 +12060,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 7224.36,
+        "close": 7258.07,
         "high": 7287.51,
-        "low": 7179.31,
-        "volume": 1758998000
+        "low": 7157.31,
+        "volume": 5412050000
       }
     ]
   },
@@ -12043,16 +12078,9 @@
     "isBenchmark": true,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 9100.32,
-    "count": 252,
+    "latestClose": 9228.14,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 7372.51,
-        "high": 7386.45,
-        "low": 7299.96,
-        "volume": 0
-      },
       {
         "date": "2025-12-10",
         "close": 7467.49,
@@ -13805,9 +13833,9 @@
       },
       {
         "date": "2026-12-09",
-        "close": 9100.32,
-        "high": 9185.07,
-        "low": 8893.71,
+        "close": 9228.14,
+        "high": 9232.01,
+        "low": 8869.78,
         "volume": 0
       }
     ]
@@ -13823,16 +13851,9 @@
     "isBenchmark": true,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 23963.5,
-    "count": 252,
+    "latestClose": 24063.38,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 23576.49,
-        "high": 23616.46,
-        "low": 23449.73,
-        "volume": 7192600000
-      },
       {
         "date": "2025-12-10",
         "close": 23654.15,
@@ -15585,10 +15606,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 23963.5,
+        "close": 24063.38,
         "high": 24159.43,
-        "low": 23777.84,
-        "volume": 5559446000
+        "low": 23674.98,
+        "volume": 9044900000
       }
     ]
   },
@@ -15603,16 +15624,9 @@
     "isBenchmark": true,
     "isDefault": false,
     "latestDate": "2026-12-09",
-    "latestClose": 50518.37,
-    "count": 252,
+    "latestClose": 50735.17,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 47560.29,
-        "high": 47957.79,
-        "low": 47533.6,
-        "volume": 425470000
-      },
       {
         "date": "2025-12-10",
         "close": 48057.75,
@@ -17365,10 +17379,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 50518.37,
+        "close": 50735.17,
         "high": 50979.72,
-        "low": 50206.53,
-        "volume": 341297104
+        "low": 50151.32,
+        "volume": 542720000
       }
     ]
   },
@@ -17383,16 +17397,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 149.85,
-    "count": 252,
+    "latestClose": 150.5,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 140.97,
-        "high": 141.47,
-        "low": 140.92,
-        "volume": 2519300
-      },
       {
         "date": "2025-12-10",
         "close": 142.17,
@@ -19145,10 +19152,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 149.85,
+        "close": 150.5,
         "high": 150.99,
-        "low": 148.66,
-        "volume": 4106265
+        "low": 148.5,
+        "volume": 4746900
       }
     ]
   },
@@ -19163,16 +19170,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 356.38,
-    "count": 252,
+    "latestClose": 357.97,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 336.23,
-        "high": 337.55,
-        "low": 336.07,
-        "volume": 3035700
-      },
       {
         "date": "2025-12-10",
         "close": 338.73,
@@ -20925,10 +20925,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 356.38,
+        "close": 357.97,
         "high": 359.5,
-        "low": 354.09,
-        "volume": 2989297
+        "low": 353.07,
+        "volume": 4054300
       }
     ]
   },
@@ -20943,16 +20943,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 71.19,
-    "count": 252,
+    "latestClose": 71.13,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 74.04,
-        "high": 74.21,
-        "low": 74.01,
-        "volume": 6665200
-      },
       {
         "date": "2025-12-10",
         "close": 74.26,
@@ -22705,10 +22698,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 71.19,
-        "high": 71.22,
+        "close": 71.13,
+        "high": 71.24,
         "low": 70.95,
-        "volume": 6851199
+        "volume": 10019900
       }
     ]
   },
@@ -22723,16 +22716,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 337.39,
-    "count": 252,
+    "latestClose": 341.43,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 303.41,
-        "high": 304.68,
-        "low": 298.5,
-        "volume": 11349100
-      },
       {
         "date": "2025-12-10",
         "close": 310.14,
@@ -24485,10 +24471,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 337.39,
+        "close": 341.43,
         "high": 342.3,
-        "low": 333.04,
-        "volume": 9736935
+        "low": 332.3,
+        "volume": 15707400
       }
     ]
   },
@@ -24503,16 +24489,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 131.66,
-    "count": 252,
+    "latestClose": 132.82,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 184.97,
-        "high": 185.72,
-        "low": 183.32,
-        "volume": 144719700
-      },
       {
         "date": "2025-12-10",
         "close": 183.78,
@@ -26265,10 +26244,10 @@
       },
       {
         "date": "2026-12-09",
-        "close": 131.66,
+        "close": 132.82,
         "high": 134.39,
-        "low": 129.71,
-        "volume": 170187752
+        "low": 128.76,
+        "volume": 269721500
       }
     ]
   },
@@ -26283,16 +26262,9 @@
     "isBenchmark": false,
     "isDefault": true,
     "latestDate": "2026-12-09",
-    "latestClose": 281.43,
-    "count": 252,
+    "latestClose": 282.54,
+    "count": 251,
     "data": [
-      {
-        "date": "2025-12-09",
-        "close": 317.08,
-        "high": 317.99,
-        "low": 311.9,
-        "volume": 30194000
-      },
       {
         "date": "2025-12-10",
         "close": 320.21,
@@ -28045,15 +28017,15 @@
       },
       {
         "date": "2026-12-09",
-        "close": 281.43,
+        "close": 282.54,
         "high": 285.12,
-        "low": 278.97,
-        "volume": 20261407
+        "low": 278.36,
+        "volume": 31213700
       }
     ]
   },
   "__MACRO_DATA__": {
-    "lastUpdated": "2026-12-09 19:57",
+    "lastUpdated": "2026-12-10 09:54",
     "months": [
       "2024-10",
       "2024-11",
